@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Kalyani 💖</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Short+Stack&family=Homemade+Apple&display=swap">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      font-family: 'Short Stack', cursive;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      touch-action: none;
+    }
+
+    .paper {
+      position: absolute;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      cursor: grab;
+      text-align: center;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .paper img {
+      width: 180px;
+      border-radius: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .paper.red {
+      background: #ff4081;
+      color: #fff;
+    }
+
+    .paper.heart {
+      width: 100px;
+      height: 100px;
+      background: red;
+      clip-path: polygon(50% 0%, 100% 35%, 82% 100%, 50% 80%, 18% 100%, 0% 35%);
+    }
+
+    p {
+      font-size: 1.1em;
+      margin: 6px 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Floating animation for heart */
+    .heart {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Music note animation (optional) */
+    .music-note {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      font-size: 1.3em;
+      color: white;
+      animation: float 3s infinite ease-in-out;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft romantic background music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="Saiyaara Dhun - Bgm _ Instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-note">🎵</div>
+
+  <div class="paper heart"></div>
+
+  <div class="paper image">
+    <p>And I’ve fallen in</p>
+    <p>Love with You 😍</p>
+    <img src="kalyani 2.jpeg" alt="Kalyani">
+  </div>
+
+  <div class="paper image">
+    <p>How can someone</p>
+    <p>be so cute ❤️</p>
+    <img src="kalyani 4.jpeg" alt="Kalyani">
+  </div>
+
+  <div class="paper red">
+    <p class="p1">And My Favorite</p>
+    <p class="p2">Person 😍</p>
+  </div>
+
+  <div class="paper">
+    <p>You’re the reason an ordinary moment feels a little more special. 🌸</p>
+  </div>
+
+  <div class="paper">
+    <p>Drag the papers to move!</p>
+  </div>
+  
+
+  <script>
+    // --- Touch & Mouse Drag Script ---
+    const papers = document.querySelectorAll('.paper');
+    let active = null;
+    let offsetX = 0, offsetY = 0;
+
+    papers.forEach(paper => {
+      paper.addEventListener('mousedown', startDrag);
+      paper.addEventListener('touchstart', startDrag);
+    });
+
+    function startDrag(e) {
+      active = e.currentTarget;
+      active.style.zIndex = 1000;
+
+      const rect = active.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+      offsetX = clientX - rect.left;
+      offsetY = clientY - rect.top;
+
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('mouseup', stopDrag);
+      document.addEventListener('touchmove', onDrag);
+      document.addEventListener('touchend', stopDrag);
+    }
+
+    function onDrag(e) {
+      if (!active) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+      active.style.left = (clientX - offsetX) + 'px';
+      active.style.top = (clientY - offsetY) + 'px';
+    }
+
+    function stopDrag() {
+      if (active) active.style.zIndex = 1;
+      active = null;
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', stopDrag);
+      document.removeEventListener('touchmove', onDrag);
+      document.removeEventListener('touchend', stopDrag);
+    }
+
+    // --- Handle music play on mobile tap ---
+    document.body.addEventListener('click', () => {
+      const music = document.getElementById('bg-music');
+      music.volume = 0.3;
+      music.play().catch(() => {});
+    }, { once: true });
+  </script>
+
+</body>
+</html>
